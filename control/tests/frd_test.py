@@ -18,6 +18,14 @@ class TestFRD:
     """These are tests for functionality and correct reporting of the
     frequency response data class."""
 
+    @pytest.mark.parametrize("other, expected", [
+        (2, 3), ([[2]], 3), (ct.tf([1], [1, 1]), 1.5 - 0.5j)])
+    def test_single_frequency_addition(self, other, expected):
+        response = ct.frd([1], [1])
+        result = response + other
+        np.testing.assert_allclose(result.frdata, [[[expected]]])
+        np.testing.assert_array_equal(result.omega, [1])
+
     def testBadInputType(self):
         """Give the constructor invalid input types."""
         with pytest.raises(ValueError):

@@ -1004,11 +1004,11 @@ def _convert_to_frd(sys, omega, inputs=1, outputs=1):
             frdata = sys(np.exp(1j * omega * sys.dt))
         if len(frdata.shape) == 1:
             frdata = frdata[np.newaxis, np.newaxis, :]
-        return FRD(frdata, omega, smooth=True)
+        return FRD(frdata, omega, smooth=len(omega) > 1)
 
     elif isinstance(sys, (int, float, complex, np.number)):
         frdata = ones((outputs, inputs, len(omega)), dtype=float)*sys
-        return FRD(frdata, omega, smooth=True)
+        return FRD(frdata, omega, smooth=len(omega) > 1)
 
     # try converting constant matrices
     try:
@@ -1018,7 +1018,7 @@ def _convert_to_frd(sys, omega, inputs=1, outputs=1):
         for i in range(outputs):
             for j in range(inputs):
                 frdata[i, j, :] = sys[i, j]
-        return FRD(frdata, omega, smooth=True)
+        return FRD(frdata, omega, smooth=len(omega) > 1)
     except Exception:
         pass
 
