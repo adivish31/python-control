@@ -18,6 +18,13 @@ class TestFRD:
     """These are tests for functionality and correct reporting of the
     frequency response data class."""
 
+    def test_interpolated_channel(self):
+        omega = np.array([1., 2., 3., 4.])
+        data = np.array([[omega, 2 * omega], [3 * omega, 4 * omega]])
+        response = ct.frd(data, omega, smooth=True)
+        channel = response[1, 0]
+        np.testing.assert_allclose(channel.eval(1.5), response.eval(1.5)[1, 0])
+
     def testBadInputType(self):
         """Give the constructor invalid input types."""
         with pytest.raises(ValueError):

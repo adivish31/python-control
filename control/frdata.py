@@ -814,7 +814,8 @@ class FrequencyResponseData(LTI):
 
         return FrequencyResponseData(
             self.frdata[outdx, :][:, inpdx], self.omega, self.dt,
-            inputs=inputs, outputs=outputs, name=sysname)
+            inputs=inputs, outputs=outputs, name=sysname,
+            smooth=self._ifunc is not None)
 
     # Implement (thin) len to emulate legacy testing interface
     def __len__(self):
